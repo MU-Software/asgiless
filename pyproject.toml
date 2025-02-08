@@ -2,7 +2,7 @@
 name = "asgiless"
 version = "0.1.0"
 authors = [{ name = "MUsoftware", email = "musoftware@mudev.cc" }]
-description = "Add your description here"
+description = "asgilles is an adapter that helps run ASGI applications in a serverless environment."
 license = { text = "MIT" }
 readme = "README.md"
 requires-python = ">=3.13"
@@ -23,11 +23,18 @@ dev = [
 ]
 
 [tool.uv]
+package = true
 default-groups = []
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["asgiless"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["asgiless"]
 
 [tool.black]
 line-length = 120
